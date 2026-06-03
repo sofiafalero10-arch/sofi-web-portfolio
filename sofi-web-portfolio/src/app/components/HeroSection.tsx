@@ -5,22 +5,30 @@ export function HeroSection() {
   return (
     <section className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-black text-white">
       
-      {/* VIDEO DE FONDO */}
+      {/* VIDEO DE FONDO - Cloudinary */}
       <div className="absolute inset-0 z-0">
-        <iframe
-          src="https://www.youtube.com/embed/aXOJiggX0TI?autoplay=1&mute=1&loop=1&playlist=aXOJiggX0TI&controls=0&showinfo=0&rel=0&modestbranding=1"
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
           style={{
-            width: "100vw",
-            height: "56.25vw",
-            minHeight: "100vh",
-            minWidth: "177.78vh",
-            border: "none",
-            pointerEvents: "none",
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            minWidth: "100%",
+            minHeight: "100%",
+            width: "auto",
+            height: "auto",
+            objectFit: "cover",
           }}
-          allow="autoplay; loop"
-          frameBorder="0"
-        />
+        >
+          <source
+            src="https://res.cloudinary.com/dgwbpwzet/video/upload/v1780522826/Multi-Shot_Video_-_Cinematic_black_and_white_editorial_fashion_film_for_a_creative_portfolio_website_hnzjey.mp4"
+            type="video/mp4"
+          />
+        </video>
         {/* Overlay oscuro sobre el video */}
         <div className="absolute inset-0 bg-black/50 z-10" />
       </div>
