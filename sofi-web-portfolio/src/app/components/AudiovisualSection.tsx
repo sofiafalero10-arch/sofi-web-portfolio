@@ -5,20 +5,28 @@ export function AudiovisualSection() {
   const projects = [
     {
       id: 1,
+      title: "Entre Telas",
+      thumbnail: "https://img.youtube.com/vi/aJQQRdK6Reg/maxresdefault.jpg",
+      url: "https://www.youtube.com/watch?v=aJQQRdK6Reg",
+      description:
+        "Trailer de documental universitario desarrollado como proyecto semestral. La pieza explora experiencias y percepciones sobre la industria del modelaje desde una perspectiva documental."
+    },
+    {
+      id: 2,
       title: "The Silent Narrative",
       role: "Director & Editor",
       thumbnail: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=80",
       description: "A short documentary exploring non-verbal communication in modern society."
     },
     {
-      id: 2,
+      id: 3,
       title: "Creative Processes",
       role: "Producer & Editor",
       thumbnail: "https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=80",
       description: "Behind the scenes look at modern video production workflows and editing techniques."
     },
     {
-      id: 3,
+      id: 4,
       title: "Light & Shadow",
       role: "Cinematographer",
       thumbnail: "https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=80",
@@ -28,7 +36,6 @@ export function AudiovisualSection() {
 
   return (
     <section id="audiovisual" className="py-24 md:py-32 bg-white text-black relative overflow-hidden">
-      {/* Soft blurred background elements */}
       <div className="absolute top-[20%] right-[-5%] w-[40vw] h-[40vw] rounded-full blur-[100px] bg-slate-100/60 pointer-events-none" />
       <div className="absolute bottom-[10%] left-[-10%] w-[35vw] h-[35vw] rounded-full blur-[90px] bg-gray-100/80 pointer-events-none" />
 
@@ -62,8 +69,12 @@ export function AudiovisualSection() {
                 index % 2 === 1 ? "md:flex-row-reverse" : "md:flex-row"
               } gap-8 md:gap-16 items-center group`}
             >
-              {/* Thumbnail Container */}
-              <div className="w-full md:w-2/3 relative overflow-hidden bg-gray-100 aspect-[16/9] cursor-pointer rounded-none shadow-2xl">
+              <a
+                href={project.url || "#"}
+                target={project.url ? "_blank" : undefined}
+                rel={project.url ? "noopener noreferrer" : undefined}
+                className="w-full md:w-2/3 relative overflow-hidden bg-gray-100 aspect-[16/9] cursor-pointer rounded-none shadow-2xl block"
+              >
                 <img
                   src={project.thumbnail}
                   alt={project.title}
@@ -74,9 +85,8 @@ export function AudiovisualSection() {
                     <Play className="ml-1" size={32} fill="currentColor" strokeWidth={1} />
                   </div>
                 </div>
-              </div>
+              </a>
 
-              {/* Text Content */}
               <div className="w-full md:w-1/3 space-y-4">
                 <div className="flex items-center gap-4 text-xs font-mono uppercase tracking-widest text-gray-400 mb-6">
                   <span>0{index + 1}</span>
@@ -85,9 +95,13 @@ export function AudiovisualSection() {
                 <h3 className="text-3xl md:text-5xl font-bold tracking-tighter uppercase text-black leading-none">
                   {project.title}
                 </h3>
-                <p className="text-xl font-serif italic text-gray-500 pb-4">
-                  {project.role}
-                </p>
+
+                {project.role && (
+                  <p className="text-xl font-serif italic text-gray-500 pb-4">
+                    {project.role}
+                  </p>
+                )}
+
                 <p className="text-gray-700 font-serif text-lg leading-relaxed pt-2 border-t border-gray-100">
                   {project.description}
                 </p>
