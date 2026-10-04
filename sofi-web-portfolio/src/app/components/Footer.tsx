@@ -1,5 +1,9 @@
 import { motion } from "motion/react";
-import { ArrowRight, Twitter, Linkedin, Instagram } from "lucide-react";
+import { ArrowRight, Linkedin } from "lucide-react";
+
+const socialLinks = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/sofia-falero-parra-060486322?utm_source=share_via&utm_content=profile&utm_medium=member_ios", Icon: Linkedin },
+];
 
 export function Footer() {
   return (
@@ -20,10 +24,10 @@ export function Footer() {
               Available for media production, editorial collaborations, and creative storytelling opportunities.
             </p>
             <a
-              href="mailto:hello@sofiafalero.com"
-              className="inline-flex items-center gap-4 text-2xl md:text-3xl font-bold border-b-2 border-black pb-2 hover:text-gray-500 hover:border-gray-500 transition-colors group"
+              href="mailto:sofiafalero10@gmail.com"
+              className="inline-flex items-center gap-4 text-xl sm:text-2xl md:text-3xl font-bold border-b-2 border-black pb-2 hover:text-gray-500 hover:border-gray-500 transition-colors group"
             >
-              hello@sofiafalero.com
+              sofiafalero10@gmail.com
               <ArrowRight className="group-hover:translate-x-3 transition-transform" size={28} />
             </a>
           </motion.div>
@@ -36,19 +40,21 @@ export function Footer() {
             className="flex flex-col justify-end md:items-end space-y-8"
           >
             <div className="flex gap-4">
-              {[Instagram, Twitter, Linkedin].map((Icon, i) => (
+              {socialLinks.map(({ label, href, Icon }) => (
                 <a
-                  key={i}
-                  href="#"
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
                   className="w-14 h-14 bg-white rounded-full flex items-center justify-center hover:bg-black hover:text-white shadow-md transition-all duration-300"
                 >
                   <Icon size={24} />
                 </a>
               ))}
             </div>
-            <div className="text-gray-500 text-sm md:text-right font-medium tracking-widest uppercase mt-8">
-              <p>Based in New York, working globally.</p>
-              <p className="mt-4">&copy; {new Date().getFullYear()} Sofía Falero.</p>
+            <div className="text-gray-500 text-sm md:text-right font-medium tracking-widest uppercase">
+              <p>&copy; {new Date().getFullYear()} Sofía Falero.</p>
             </div>
           </motion.div>
         </div>
